@@ -3,7 +3,7 @@
     <button class="primary" type="button" (click)="filterList(filter.value)">Search</button>
     </form>
  <section class="results">
-        @for (housingLocation of filterLocationList; track $index) {
+        @for (housingLocation of filterLocationList ; track $index) {
       <app-housing-location [housingLocation]="housingLocation"/>
       
         }

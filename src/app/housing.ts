@@ -6,6 +6,7 @@ import { HousinglocationInfo } from './housinglocation';
 })
 export class Housing {
   readonly baseUrl = 'https://angular.dev/assets/images/tutorials/common';
+  url = 'http://localhost:3000/locations';
   housingLocationList: HousinglocationInfo[] = [
     {
       id: 0,
@@ -109,11 +110,17 @@ export class Housing {
     },
   ];
 
-  getHousingList() {
-    return this.housingLocationList;
+  async getHousingList(): Promise<HousinglocationInfo[]> {
+    const response = await fetch(this.url);
+    const data = await response.json();
+    return data;
   }
-  getHousingLocationById(id: number){
-   return this.housingLocationList.find(data=> id === data.id)
+  async getHousingLocationById(id: number): Promise<HousinglocationInfo[] | null> {
+    const response = await fetch(this.url+ `/${id}`);
+    const data = await response.json();
+   
+    return data;
+   //return this.housingLocationList.find(data=> id === data.id)
   }
 
   submitForm(fName: String, lName: String, email: String){

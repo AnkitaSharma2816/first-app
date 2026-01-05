@@ -15,10 +15,13 @@ export class Details {
   route: ActivatedRoute = inject(ActivatedRoute);
   housingLocationId = -1;
   housingService: Housing = inject(Housing);
-  housingLocation: HousinglocationInfo | undefined;
+  housingLocation?: HousinglocationInfo | null;
   constructor() {
-    this.housingLocationId = Number(this.route.snapshot.params['id']);
-    this.housingLocation = this.housingService.getHousingLocationById(this.housingLocationId);
+   const housingLocationId = parseInt(this.route.snapshot.params['id'], 10);
+    this.housingService.getHousingLocationById(housingLocationId).then((housingLocation) => {
+      this.housingLocation = Array.isArray(housingLocation) ? housingLocation[0] : housingLocation;
+      //this.changeDetectorRef.markForCheck();
+    });
   }
   applyForm : FormGroup = new FormGroup({
     firstName: new FormControl(''),
@@ -30,7 +33,7 @@ export class Details {
     if(this.applyForm.invalid){
       console.log('error')
     } else {
-      this.housingService.submitForm(this.applyForm.controls['firstName'].value,this.applyForm.controls['lastName'].value,
+      this.housingService.submitForm(this.applyForm.controls['firstName'].value,this.applyForm.controls['firstName'].value,
         this.applyForm.controls['email'].value
       )
     }
